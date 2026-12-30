@@ -104,7 +104,7 @@ const ic=(k,s=18,w=1.8)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" 
 const uid=p=>(p||"x")+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function mergeSched(){S.sched=(S.nsched||[]).concat(...Object.values(S.plugTasks||{}))}
 function mergeCal(){S.gcal=(S.localEvents||[]).concat(...Object.values(S.plugEvents||{}))}
-function saveUI(){try{localStorage.setItem("daybook_ui",JSON.stringify(S.ui))}catch(_){}}
+function saveUI(){try{localStorage.setItem("daybook_ui",JSON.stringify(S.ui))}catch(_){}if(window.DaybookAccount)DaybookAccount.changed("ui")}
 function evMs(e){
   const s=e.allDay?new Date(e.date+"T00:00:00"):new Date(e.date+"T"+(e.time||"00:00")+":00");
   const en=e.endTime&&!e.allDay?new Date(e.date+"T"+e.endTime+":00"):null;
@@ -155,7 +155,7 @@ async function toggleSched(id){
   try{await S.db.doc("tasks/"+id).update({done:t.done})}
   catch(e){t.done=!t.done;render();toast("Couldn't save that. Try again.")}
 }
-async function addTask(){
+async function addTask(){if(window.DaybookTrack&&$("#addInput")&&$("#addInput").value.trim())DaybookTrack("task_added");
   const inp=$("#addInput");const name=(inp&&inp.value||"").trim();if(!name)return;
   const dm=name.match(/^(.*\S)[\s,.:;\-\u2013(]+daily\)?\s*$/i);
   if(dm){inp.value="";await addRecurring(dm[1].trim());return}
@@ -278,7 +278,7 @@ function loadTheme(){try{const t=localStorage.getItem("daybook_theme");return t=
 function applyTheme(){const r=document.documentElement;if(S.theme==="day")r.setAttribute("data-theme","light");else if(S.theme==="night")r.setAttribute("data-theme","dark");else r.removeAttribute("data-theme")}
 function cycleTheme(){S.theme=S.theme==="auto"?"day":S.theme==="day"?"night":"auto";try{localStorage.setItem("daybook_theme",S.theme)}catch(_){}applyTheme();render();toast(S.theme==="auto"?"Theme follows your device":S.theme==="day"?"Day mode":"Night mode")}
 function loadSettings(){try{const s=JSON.parse(localStorage.getItem("daybook_settings")||"{}");return {focus:s.focus||25,brk:s.brk||5,sound:s.sound!==false,notify:s.notify!==false}}catch(_){return {focus:25,brk:5,sound:true,notify:true}}}
-function saveSettings(){try{localStorage.setItem("daybook_settings",JSON.stringify(S.settings))}catch(_){}}
+function saveSettings(){try{localStorage.setItem("daybook_settings",JSON.stringify(S.settings))}catch(_){}if(window.DaybookAccount)DaybookAccount.changed("settings")}
 function loadTimer(){try{return JSON.parse(localStorage.getItem("daybook_timer")||"null")}catch(_){return null}}
 function saveTimer(){try{S.timer?localStorage.setItem("daybook_timer",JSON.stringify(S.timer)):localStorage.removeItem("daybook_timer")}catch(_){}}
 function tLeft(){const T=S.timer;if(!T)return S.settings.focus*60;return T.endsAt?Math.max(0,Math.round((T.endsAt-Date.now())/1000)):T.left}
@@ -1150,12 +1150,15 @@ function viewSettings(){
   const dp=plugin(u.addTo);
   const dest='<section><h2>New tasks</h2><p class="note" style="margin-bottom:10px">Where the quick-add field on Home and Today saves new tasks.</p>'+seg("addto",u.addTo,dests)+
     (dp&&dp.canAdd&&!dp.canAdd(API)?'<p class="warnnote" style="margin-top:8px">Connect '+esc(dp.name)+' above first, otherwise new tasks can\'t be saved.</p>':"")+'</section>';
-  const data='<section><h2>Your data</h2><p class="note" style="margin-bottom:10px">Everything is stored in this browser. Nothing leaves your device unless you connect a plug-in. Export a backup now and then.</p><div class="btns" style="flex-wrap:wrap;align-items:center">'+
+  const signed=window.DaybookAccount&&DaybookAccount.signedIn();
+  const acct=window.DaybookAccount?DaybookAccount.settingsHTML(esc):"";
+  const inst=window.DaybookInstall&&!DaybookInstall.installed()?'<section><h2>Install Daybook</h2><p class="note" style="margin-bottom:10px">Get Daybook as an app on this device: its own window and icon, and it works offline.</p><button type="button" class="pill sm pri" data-act="install">'+esc(DaybookInstall.label())+'</button></section>':"";
+  const data='<section><h2>Your data</h2><p class="note" style="margin-bottom:10px">'+(signed?'Stored in this browser and saved to your account. Erasing here also erases the copy in your account.':'Everything is stored in this browser. Nothing leaves your device unless you connect a plug-in or create an account. Export a backup now and then.')+'</p><div class="btns" style="flex-wrap:wrap;align-items:center">'+
     '<button type="button" class="pill sm" data-act="data-export">Export backup</button><label class="pill sm" style="display:inline-flex;align-items:center;cursor:pointer">Import backup<input id="importFile" class="sr" type="file" accept="application/json,.json"></label>'+
     (hasDemo()?'<button type="button" class="pill sm" data-act="demo-clear">Remove sample data</button>':'<button type="button" class="pill sm" data-act="demo-load">Load sample data</button>')+
     '<button type="button" class="pill sm danger" data-act="data-wipe">'+(S._wipe?"Click again to erase everything":"Erase all data")+'</button></div></section>';
   const about='<section><h2>About</h2><p class="note">Daybook '+VERSION+'. Open source under the MIT licence. Made to be shaped by you.</p></section>';
-  return '<div class="col"><header><h1>Settings</h1><p class="sub">Make Daybook yours: looks, modules, habits and connections.</p></header>'+app+msec+mod+habs+plug+dest+data+about+
+  return '<div class="col"><header><h1>Settings</h1><p class="sub">Make Daybook yours: looks, modules, habits and connections.</p></header>'+acct+inst+app+msec+mod+habs+plug+dest+data+about+
     '<section><h2>Home tiles</h2><p class="note">Reorder, rename, hide or add your own counters from Home with the Customize button.</p><div style="margin-top:10px"><button type="button" class="pill sm" data-act="go-customize">Customize Home</button></div></section></div>';
 }
 /* ---------- Page, the mascot (drawing lives in js/mascot.js) ---------- */
@@ -1267,7 +1270,7 @@ async function applyStarter(id){
   const rest=BUILTIN.filter(x=>st.order.indexOf(x)<0);
   S.ui.order=st.order.concat(rest);
   S.ui.hidden=st.hide.filter(x=>BUILTIN.indexOf(x)>=0);
-  S.ui.density=st.density;S.ui.starter=id;
+  S.ui.density=st.density;S.ui.starter=id;if(window.DaybookTrack)DaybookTrack("layout_picked");
   saveUI();applyUI();
   try{localStorage.setItem("daybook_seen","1")}catch(_){}
   S.firstRun=false;
@@ -1282,7 +1285,9 @@ function welcomeHTML(){
   const cards=STARTERS.map(s=>'<button type="button" class="starter" data-act="starter" data-id="'+s.id+'"><b>'+esc(s.name)+'</b><span>'+esc(s.desc)+'</span></button>').join("");
   return '<section class="tile" aria-label="Welcome"><div class="tl"><span class="chp c-blue">'+ic("spark",16,1.9)+'</span><span>Welcome to Daybook</span></div>'+
     '<p class="mid">This is a sample day. Tick something and watch Page.</p><p class="tsub">Pick a starting layout when you are ready. You can change everything later, and your own data replaces the sample.</p>'+
-    '<div class="starters">'+cards+'</div><div class="btns"><button class="pill sm" data-act="demo-skip">Start empty</button></div></section>';
+    '<div class="starters">'+cards+'</div><div class="btns" style="flex-wrap:wrap"><button class="pill sm" data-act="demo-skip">Start empty</button>'+
+    (window.DaybookAccount&&DaybookAccount.enabled()&&!DaybookAccount.signedIn()?'<button class="pill sm" data-act="go-account">I have an account: sign in</button>':'')+
+    (window.DaybookInstall&&!DaybookInstall.installed()?'<button class="pill sm" data-act="install">'+esc(DaybookInstall.label())+'</button>':'')+'</div></section>';
 }
 /* ---------- main render ---------- */
 const VIEWS={home:["Home","home",viewHome],today:["Today","sun",viewToday],upcoming:["Upcoming","cal",viewUpcoming],anytime:["Anytime","list",viewAnytime],focus:["Focus","timer",viewFocus],pipeline:["Job search","chart",viewPipeline],learn:["Learning","book",viewLearn],settings:["Settings","gear",viewSettings]};
@@ -1290,6 +1295,18 @@ function themeBtn(){
   const cur={auto:["Auto","auto"],day:["Day","sun"],night:["Night","moon"]}[S.theme];
   const next={auto:"Day",day:"Night",night:"Auto"}[S.theme];
   return '<div class="navh">Appearance</div><button class="nav" data-act="theme" aria-label="Theme: '+cur[0]+'. Switch to '+next+'">'+ic(cur[1])+'<span>'+cur[0]+' mode</span><span class="n">Switch</span></button>';
+}
+function acctRow(){
+  const A=window.DaybookAccount;if(!A||!A.enabled())return "";
+  if(!A.signedIn())return '<button class="linkbtn" data-act="go-account">Sign in to sync</button>';
+  const st=A.state();
+  return '<span class="srow" title="'+esc(A.email())+'"><span class="dot '+(st==="ok"?"ok":st==="error"?"err":"")+'"></span>'+esc(A.statusLine()||"Account")+'</span>';
+}
+function trackPlugs(){
+  if(!window.DaybookTrack)return;S._tp=S._tp||{};
+  Daybook.plugins.forEach(p=>{let st={state:"off"};try{st=p.status?p.status(API):st}catch(_){}
+    if(st.state!=="ok"||S._tp[p.id])return;S._tp[p.id]=1;
+    if(p.id==="notion")DaybookTrack("notion_connected");else if(p.id==="ics")DaybookTrack("calendar_connected")});
 }
 function sideHTML(){
   const t=today();
@@ -1301,13 +1318,13 @@ function sideHTML(){
   const m=S.ui.modules;
   const plugs=Daybook.plugins.map(p=>{let st={state:"off"};try{st=p.status?p.status(API):st}catch(_){}return st.state==="off"?"":src(p.name,st.state)}).join("");
   return '<div class="brand">'+logoSVG(56)+'Daybook</div>'+nav("home")+nav("today")+nav("upcoming")+nav("anytime")+nav("focus")+(m.job!==false?'<div class="navh">Career</div>'+nav("pipeline"):"")+(m.learn!==false?'<div class="navh">Personal</div>'+nav("learn"):"")+
-    themeBtn()+nav("settings")+'<div class="sync">'+plugs+'<button class="linkbtn" data-act="refresh">Refresh plug-ins</button></div>';
+    themeBtn()+nav("settings")+'<div class="sync">'+acctRow()+plugs+'<button class="linkbtn" data-act="refresh">Refresh plug-ins</button>'+(window.DaybookInstall&&!DaybookInstall.installed()?'<button class="linkbtn" data-act="install">'+esc(DaybookInstall.label())+'</button>':'')+'</div>';
 }
 function render(){
   const a=document.activeElement;const keep=a&&a.id==="addInput"?{v:a.value,s:a.selectionStart}:null;
   const prevV=$("#addInput")?$("#addInput").value:"";
   const pFocus=a&&a.dataset&&a.dataset.pd?{id:a.id,s:a.selectionStart}:null;
-  S.rowInfo={};$("#side").innerHTML=sideHTML();
+  S.rowInfo={};$("#side").innerHTML=sideHTML();trackPlugs();
   const mn=$("#main");mn.dataset.v=S.view;mn.className=S._vAnim?"venter":"";S._vAnim=false;
   mn.innerHTML=VIEWS[S.view][2]();
   if(pFocus){const el=document.getElementById(pFocus.id);if(el){el.focus();try{if(pFocus.s!=null)el.setSelectionRange(pFocus.s,pFocus.s)}catch(_){}}}
@@ -1320,6 +1337,9 @@ document.addEventListener("click",e=>{
   if(!e.target.closest("#menu"))closeMenu(false);
   const el=e.target.closest("[data-act]");if(!el)return;
   const a=el.dataset.act,id=el.dataset.id;
+  if(a.indexOf("acct:")===0){if(window.DaybookAccount)DaybookAccount.onAction(a.slice(5),el);return}
+  if(a==="install"){if(window.DaybookInstall)DaybookInstall.open();return}
+  if(a==="go-account"){S._vAnim=S.view!=="settings";S.view="settings";render();const s=document.getElementById("account");if(s){s.scrollIntoView({block:"start"});const i=document.getElementById("acctEmail");if(i)i.focus({preventScroll:true})}return}
   if(a.indexOf("plug:")===0){const [,pid,pa]=a.split(":");const pl=plugin(pid);if(pl&&pl.onAction){try{pl.onAction(pa,el,API)}catch(err){console.error(err);toast("That plug-in hit a problem.")}}return}
   if(a==="view"){S._vAnim=S.view!==el.dataset.v;S.view=el.dataset.v;if(S.view==="today")S.day=null;render();window.scrollTo(0,0)}
   else if(a==="day"){S.day=el.dataset.v===today()?null:el.dataset.v;render()}
@@ -1399,6 +1419,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
   const tid=e.target&&e.target.id;
+  if(window.DaybookAccount&&DaybookAccount.onKey(e))return;
   if(e.key==="Enter"&&tid==="addInput"){e.preventDefault();addTask();return}
   if(e.key==="Enter"&&tid==="tName"){e.preventDefault();tileSave();return}
   if(e.key==="Enter"&&tid==="hName"){e.preventDefault();habitSave();return}
@@ -1452,6 +1473,24 @@ function boot(){
   startData();
   if(S.firstRun&&empty)seedDemo(true);
   Daybook.plugins.forEach(p=>{try{p.init&&p.init(API)}catch(err){console.error("plug-in "+p.id,err)}});
+  if(window.DaybookTrack)DaybookTrack("app_opened");
+  if(window.DaybookAccount){
+    S.db.onWrite=(c,i,k)=>DaybookAccount.onWrite(c,i,k);
+    DaybookAccount.attach({
+      render:()=>{if(!document.querySelector("dialog[open]"))render()},
+      toast,
+      snapshot:()=>({data:S.db.data,ui:S.ui,settings:S.settings}),
+      hasOwnData:()=>Object.keys(S.db.data).some(c=>Object.keys(S.db.data[c]||{}).some(i=>S.db.data[c][i]&&!S.db.data[c][i].demo)),
+      apply:snap=>{
+        S.db.importJSON(JSON.stringify({app:"daybook",data:snap.data||{}}));
+        if(snap.ui&&Object.keys(snap.ui).length){S.ui=mergeUI(snap.ui);saveUI();applyUI()}
+        if(snap.settings&&Object.keys(snap.settings).length){S.settings=Object.assign(S.settings,snap.settings);saveSettings()}
+        try{localStorage.setItem("daybook_seen","1")}catch(_){}S.firstRun=false;render();
+      },
+      wipe:()=>{S.db.clearAll();S.ui=defUI();saveUI();applyUI();render()}
+    });
+  }
+  if(window.DaybookInstall)DaybookInstall.onChange(()=>render());
   render();armTimer();
   try{if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../sw.js").catch(()=>{})}catch(_){}
 }

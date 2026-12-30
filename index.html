@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daybook: your day on one calm page</title>
-<meta name="description" content="Daybook puts your tasks, notes, calendar, habits and a Pomodoro timer in one place. It works with Notion, calendars, Obsidian and more, and keeps everything on your device. Free, no account.">
+<meta name="description" content="Daybook puts your tasks, notes, calendar, habits and a Pomodoro timer in one place. It works with Notion, calendars, Obsidian and more, and keeps everything on your device. Free, installs on your PC in one click, no account needed.">
 <meta name="theme-color" content="#2f4fc4">
 <meta property="og:title" content="Daybook">
-<meta property="og:description" content="Your day, on one calm page. Free, private, no account.">
+<meta property="og:description" content="Your day, on one calm page. Free, private, installs on your PC in one click.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://iszlam93.github.io/Daybook/">
 <meta property="og:image" content="https://iszlam93.github.io/Daybook/icons/og-image.png">
@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
@@ -31,6 +32,7 @@
       <a href="#layouts">Layouts</a>
       <a href="#page">Page</a>
       <a href="#private">Private</a>
+      <a href="#install">Download</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="app/">Open Daybook</a>
   </div>
@@ -40,14 +42,14 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="eyebrow">Free. No account. Works in your browser.</p>
+        <p class="eyebrow">Free. Private. Installs on your PC in one click.</p>
         <h1>Your day, on one calm page.</h1>
         <p class="lead">Your tasks, notes, calendar, habits and a Pomodoro timer in one place. Daybook pulls from Notion, your calendar, Obsidian and more, lets you arrange it your way, and keeps it all on your device.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="app/">Open Daybook</a>
-          <a class="btn btn-ghost" href="#connect">See how it works</a>
+          <a class="btn btn-primary" href="#install" data-install><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-install-label>Download for PC</span></a>
+          <a class="btn btn-ghost" href="app/">Try it first, no download</a>
         </div>
-        <p class="fine">Opens with a sample day, so you can look around before you connect anything.</p>
+        <p class="fine">Free for Windows and Mac, and for iPhone and Android. Opens with a sample day, so you can look around before you connect anything.</p>
       </div>
 
       <div class="demo" aria-label="A small Daybook you can try">
@@ -193,22 +195,54 @@
     <div class="wrap">
       <h2>Private by design</h2>
       <div class="facts">
-        <div><h3>On your device</h3><p>Your tasks, habits and settings are stored in your browser. There is no server holding them.</p></div>
-        <div><h3>No account</h3><p>Open it and use it. There is nothing to sign up for and no tracking.</p></div>
+        <div><h3>On your device</h3><p>Your tasks, habits and settings are stored on your device. Without an account, no server holds them.</p></div>
+        <div><h3>Account optional</h3><p>Use it without signing up. Create a free account (email or Google, no password) only if you want a safe copy that syncs between your computer and phone.</p></div>
+        <div><h3>No cookies, no ads</h3><p>We count visits without cookies and never sell or share anything. There is no advertising.</p></div>
         <div><h3>Free and open</h3><p>Daybook is open source under the MIT licence. You can read every line.</p></div>
       </div>
-      <p class="honest"><strong>Two honest notes.</strong> Notion does not let web pages talk to it directly, so Notion tasks pass through a small helper (a free Cloudflare Worker) that signs you in and forwards your requests. It stores and logs nothing, and you can run your own copy. Without Notion, nothing leaves your browser. And because your data lives in one browser, there is no sync between devices yet. You can export a backup and import it elsewhere. The <a href="privacy/">privacy page</a> has the details.</p>
+      <p class="honest"><strong>Two honest notes.</strong> Notion does not let web pages talk to it directly, so Notion tasks pass through a small helper (a free Cloudflare Worker) that signs you in and forwards your requests. It stores and logs nothing, and you can run your own copy. And if you create an account, your Daybook is saved in a secure database in the EU that only your sign-in can open, so it can sync. You can delete the account, and everything in it, from Settings at any time. The <a href="privacy/">privacy page</a> has the details.</p>
     </div>
   </section>
 
   <section id="install" class="sec">
     <div class="wrap">
-      <h2>Install it like an app</h2>
-      <ol class="steps">
-        <li><b>Open Daybook</b><span>No download, no app store.</span></li>
-        <li><b>Add it to your device</b><span>On a computer, use the install icon in the address bar of Chrome or Edge. On an iPhone, tap Share, then Add to Home Screen.</span></li>
-      </ol>
-      <p class="sec-lead">It then opens in its own window with its own icon, and it works offline.</p>
+      <h2>Get Daybook on your computer</h2>
+      <p class="sec-lead">Daybook installs straight from your browser. You get a real app: its own window, an icon on your desktop and in the Start menu or Dock, and it works offline. There is no installer file to run, and it updates itself.</p>
+      <div class="dl" data-install-hide-when-installed>
+        <a class="btn btn-primary btn-lg" href="#install" data-install><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-install-label>Download for PC</span></a>
+        <span class="dl-note">Free. Takes about 10 seconds.</span>
+      </div>
+      <div class="platforms">
+        <div class="plat">
+          <h3>Windows or Mac</h3>
+          <p class="plat-sub">In Chrome or Edge</p>
+          <ol class="steps steps-sm">
+            <li><span>Click <b>Download for PC</b> above, or the install icon at the right of the address bar.</span></li>
+            <li><span>Click <b>Install</b> in the box that opens.</span></li>
+            <li><span>Open Daybook from your desktop, Start menu or Dock.</span></li>
+          </ol>
+          <p class="plat-sub">On a Mac with Safari: File, then Add to Dock.</p>
+        </div>
+        <div class="plat">
+          <h3>iPhone or iPad</h3>
+          <p class="plat-sub">In Safari</p>
+          <ol class="steps steps-sm">
+            <li><span>Open this page and tap <b>Share</b> at the bottom.</span></li>
+            <li><span>Tap <b>Add to Home Screen</b>.</span></li>
+            <li><span>Tap <b>Add</b>. Daybook is on your Home Screen.</span></li>
+          </ol>
+        </div>
+        <div class="plat">
+          <h3>Android</h3>
+          <p class="plat-sub">In Chrome</p>
+          <ol class="steps steps-sm">
+            <li><span>Tap the menu <b>⋮</b> at the top right.</span></li>
+            <li><span>Tap <b>Install app</b>.</span></li>
+            <li><span>Tap <b>Install</b>. Daybook is on your Home screen.</span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="honest"><strong>Using more than one device?</strong> Create a free account in Daybook's Settings and sign in on each one. Your tasks, habits and layout stay in sync.</p>
     </div>
   </section>
 
@@ -216,7 +250,10 @@
     <div class="wrap final-in">
       <span id="logoBig" class="logo-big" aria-hidden="true"></span>
       <h2>Ready when you are</h2>
-      <a class="btn btn-primary" href="app/">Open Daybook</a>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-primary" href="#install" data-install><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-install-label>Download for PC</span></a>
+        <a class="btn btn-ghost" href="app/">Open in your browser</a>
+      </div>
     </div>
   </section>
 </main>
@@ -228,6 +265,9 @@
   </div>
 </footer>
 
+<script src="js/config.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/install.js"></script>
 <script src="js/mascot.js"></script>
 <script src="js/landing.js"></script>
 </body>

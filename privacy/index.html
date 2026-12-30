@@ -33,19 +33,38 @@
 <main id="main" class="doc">
   <div class="wrap">
     <h1>Privacy</h1>
-    <p class="upd">Last updated 11 November 2026</p>
+    <p class="upd">Last updated 30 December 2026</p>
 
     <p>Daybook is a planner that runs in your browser. This page says, in plain words, what it keeps, where, and who can see it.</p>
 
     <h2>The short version</h2>
     <ul>
-      <li>Your tasks, habits and settings stay in <strong>your browser</strong>. Daybook has no database and no accounts.</li>
-      <li>There is <strong>no tracking</strong>: no analytics, no advertising, no cookies set by Daybook.</li>
-      <li>Only if you connect <strong>Notion</strong> does anything pass through a server, and that server keeps none of your data.</li>
+      <li>Without an account, your tasks, habits and settings stay in <strong>your browser</strong> only.</li>
+      <li>An <strong>account is optional</strong>. If you create one, a copy of your Daybook is saved in a database in the EU so it can sync between your devices. You can delete it, and everything in it, at any time.</li>
+      <li><strong>No cookies, no ads, no selling.</strong> We count visits and a few anonymous steps (such as "installed the app") without cookies and without knowing who you are.</li>
+      <li>If you connect <strong>Notion</strong>, requests pass through a small helper that keeps none of your data.</li>
     </ul>
 
     <h2>What Daybook stores, and where</h2>
-    <p>Your tasks, habits, focus history, layout and settings are saved in your browser's own storage (local storage and IndexedDB) for this site. They never leave your device unless you connect a plug-in, and nobody else, including the people who made Daybook, can read them. Clearing your browser's site data erases them, so use <strong>Settings, Your data, Export backup</strong> now and then.</p>
+    <p>Your tasks, habits, focus history, layout and settings are saved in your browser's own storage (local storage and IndexedDB) for this site. Without an account they never leave your device unless you connect a plug-in, and nobody else, including the people who made Daybook, can read them. Clearing your browser's site data erases them, so create an account or use <strong>Settings, Your data, Export backup</strong> now and then.</p>
+
+    <h2>Your account (optional)</h2>
+    <p>You can use Daybook without an account. If you create one in <strong>Settings, Account</strong>:</p>
+    <ul>
+      <li><strong>How you sign in.</strong> With a one-time code or link sent to your email address, or with Google. There is no password. With Google, Daybook receives only your email address and a user ID.</li>
+      <li><strong>What is saved.</strong> Your email address, when you signed up and last signed in, and one copy of your Daybook: tasks, events you added, habits and their ticks, focus history, layout and timer settings, plus the name of the browser and system that last saved it (for example "Edge on Windows"). Your Notion access key and Obsidian folder are <strong>not</strong> saved; they stay on each device.</li>
+      <li><strong>Where.</strong> In a database run by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>, hosted in the EU (Frankfurt). Data is encrypted on its way and on disk. Database rules make sure your sign-in can read and change only your own copy, and nobody else's.</li>
+      <li><strong>Who can see it.</strong> You. It is not end-to-end encrypted, so the person who runs Daybook could technically open the database. They will not look at your data except to fix a problem you ask them to fix, and will never sell or share it.</li>
+      <li><strong>Why.</strong> Only to keep your Daybook safe and in sync. The legal basis is providing the service you asked for.</li>
+      <li><strong>How long.</strong> Until you delete your account. <strong>Settings, Account, Delete account</strong> deletes your sign-in and the saved copy straight away. What is on your devices stays there until you erase it.</li>
+    </ul>
+
+    <h2>Visitor counts</h2>
+    <ul>
+      <li><strong>Page visits.</strong> This site uses <a href="https://www.cloudflare.com/web-analytics/" rel="noopener">Cloudflare Web Analytics</a> to count visits, pages viewed and the country and type of device. It sets no cookies, stores nothing on your device and does not follow you to other sites.</li>
+      <li><strong>Steps.</strong> To see whether Daybook is useful, it counts how many browsers reach a few steps: opened the app, picked a layout, added a task, installed it, connected a calendar or Notion, created an account. Each step is counted once per browser, with only the step's name and the day. No ID, no email, nothing you typed.</li>
+      <li><strong>Opting out.</strong> If your browser sends "Do Not Track" or "Global Privacy Control", none of this is counted.</li>
+    </ul>
 
     <h2>Notion</h2>
     <p>Notion does not let web pages talk to it directly, and its sign-in needs a secret that cannot sit in a web page. So Daybook uses a small helper that runs on Cloudflare Workers.</p>
@@ -64,12 +83,14 @@
     </ul>
 
     <h2>The website itself</h2>
-    <p>This site is hosted on GitHub Pages. GitHub, as the host, may keep ordinary server records such as IP addresses and the pages requested, under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">its own privacy statement</a>. Daybook adds no tracking on top.</p>
+    <p>This site is hosted on GitHub Pages. GitHub, as the host, may keep ordinary server records such as IP addresses and the pages requested, under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">its own privacy statement</a>. Beyond the visitor counts above, Daybook adds no tracking.</p>
 
     <h2>Your choices</h2>
     <ul>
       <li><strong>Disconnect Notion.</strong> In Daybook, Settings, Notion, choose Disconnect. This deletes the access key from your browser. To remove Daybook's access on Notion's side as well, go to Notion, Settings, Connections, and remove Daybook.</li>
-      <li><strong>Delete everything.</strong> Settings, Your data, Erase all data, or clear this site's data in your browser.</li>
+      <li><strong>Delete your account.</strong> Settings, Account, Delete account. This removes your sign-in and the saved copy.</li>
+      <li><strong>Delete everything on a device.</strong> Settings, Your data, Erase all data, or clear this site's data in your browser.</li>
+      <li><strong>Your rights.</strong> You can ask to see, correct, export or delete your data. Most of this you can do yourself in Settings; for anything else, open an issue below.</li>
       <li><strong>Take it with you.</strong> Export a backup file at any time.</li>
     </ul>
 
