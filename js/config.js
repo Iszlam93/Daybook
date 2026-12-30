@@ -16,5 +16,5 @@ window.DAYBOOK_CONFIG = {
   googleSignIn: false,   // set to true once Google is switched on in Supabase
 
   // Optional visitor counts with Cloudflare Web Analytics (no cookies). Paste the token from the snippet.
-  cfAnalyticsToken: ""
+  cfAnalyticsToken: "1abd2a661ab843e99b60b8a35de44e4b"
 };
