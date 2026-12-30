@@ -67,6 +67,19 @@ h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink2)}
 .pill:hover{filter:brightness(.97)}
 .prog{height:4px;border-radius:2px;background:var(--line2);overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .9s linear}
+/* hourglass pomodoro: amber sand drains during focus, flips over and turns green for the break */
+.hg{flex:none;overflow:visible;transform-origin:50% 50%}
+.hg .sd{fill:#e8a33a;transition:y .9s linear,height .9s linear}
+.hg.brk .sd{fill:var(--ok)}
+.hg .hgs{stroke:#e8a33a;stroke-width:1.4;stroke-dasharray:2 2;animation:hgs .5s linear infinite}
+.hg.brk .hgs{stroke:var(--ok)}
+@keyframes hgs{to{stroke-dashoffset:-8}}
+.hg .gl{fill:var(--soft);stroke:var(--ink3);stroke-width:1.6}
+.hg .cap{stroke:var(--ink2);stroke-width:2.6;stroke-linecap:round}
+.hg.flip{animation:hgflip .8s cubic-bezier(.3,1.35,.5,1)}
+@keyframes hgflip{from{transform:rotate(-180deg)}to{transform:none}}
+.focus.brk .clock.run,.focus.brk .flabel{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){.hg .hgs,.hg.flip{animation:none}.hg .sd{transition:none}}
 .fbot{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .fcount{flex:1;min-width:170px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink2)}
 .fcount b{font-size:15px;font-weight:600;color:var(--ink)}
