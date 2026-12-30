@@ -11,8 +11,8 @@ window.DAYBOOK_CONFIG = {
 
   // Optional accounts and sync (docs/ACCOUNTS.md). Both values are public by design:
   // the "anon" key only allows what the database rules in supabase/schema.sql allow.
-  supabaseUrl: "",       // for example "https://abcdefghijkl.supabase.co"
-  supabaseAnonKey: "",   // Project Settings, API keys, the "anon public" key
+  supabaseUrl: "https://hmvasjunkopuxsqzpykp.supabase.co",       // for example "https://abcdefghijkl.supabase.co"
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhtdmFzanVua29wdXhzcXpweWtwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MjkyMTEsImV4cCI6MjExNDIwNTIxMX0.SpfVBVs6e_cfzB0ycy0qqZS08OeU2mOUpSuXB4Xy184",   // Project Settings, API keys, the "anon public" key
   googleSignIn: false,   // set to true once Google is switched on in Supabase
 
   // Optional visitor counts with Cloudflare Web Analytics (no cookies). Paste the token from the snippet.
