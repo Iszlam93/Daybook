@@ -362,6 +362,7 @@ function tick(){
   if(left<=0){if(T.phase==="focus")finishFocus();else{S.timer=null;saveTimer();chime("break");notify("Break's over","Ready for the next pomodoro?");document.title="Daybook";toast("Break's over");render()}return}
   const c=$("#clock");if(c)c.textContent=fmtClock(left);
   const p=$("#prog");if(p)p.style.width=Math.round((1-left/T.len)*100)+"%";
+  {const k=1-left/T.len,ht=$("#hgT"),hb=$("#hgB");if(ht){ht.setAttribute("y",(5+18*k).toFixed(2));ht.setAttribute("height",(18*(1-k)).toFixed(2))}if(hb){hb.setAttribute("y",(41-18*k).toFixed(2));hb.setAttribute("height",(18*k).toFixed(2))}}
   document.title=fmtClock(left)+" "+(T.phase==="focus"?"Focus":"Break");
 }
 const fmtClock=s=>pad(Math.floor(s/60))+":"+pad(s%60);
@@ -554,15 +555,24 @@ function focusCard(){
   const days=[];for(let i=6;i>=0;i--){const d=addDays(t,-i);days.push({d,n:pomosOn(d).length})}
   const max=Math.max(4,...days.map(x=>x.n));
   const mins=todayP.reduce((s,p)=>s+(p.minutes||0),0);
-  return '<section class="focus" aria-label="Focus timer">'+
-    '<div class="ftop"><div class="fwhat"><span class="flabel">'+esc(label)+'</span><span class="ftask">'+esc(task)+'</span></div>'+
+  const brk=!!(T&&T.phase==="break"),k=T?(T.phase==="done"?1:Math.max(0,Math.min(1,1-left/T.len))):0,flip=brk&&S._hgPh!=="break";S._hgPh=T?T.phase:"";
+  return '<section class="focus'+(brk?' brk':'')+'" aria-label="Focus timer">'+
+    '<div class="ftop">'+hourglass(k,brk,running,flip)+'<div class="fwhat"><span class="flabel">'+esc(label)+'</span><span class="ftask">'+esc(task)+'</span></div>'+
     '<span class="clock'+(running?" run":"")+'" id="clock" aria-label="Time left">'+(T&&T.phase==="done"?"00:00":fmtClock(left))+'</span>'+
     '<div class="btns">'+btns+'</div></div>'+
-    '<div class="prog"><i id="prog" style="width:'+pct+'%"></i></div>'+
     '<div class="fbot"><div class="fcount"><span><b>'+todayP.length+'</b> pomodoro'+(todayP.length===1?"":"s")+' today, '+mins+' min focused</span><div class="dots" aria-hidden="true">'+todayP.slice(0,16).map(()=>"<span></span>").join("")+'</div></div>'+
     '<div class="week" role="img" aria-label="Pomodoros per day, last 7 days: '+esc(days.map(x=>dow(x.d)+" "+x.n).join(", "))+'">'+
     days.map((x,i)=>'<div class="wd'+(i===6?" today":"")+'"><span>'+x.n+'</span><i style="height:'+Math.max(3,Math.round(x.n/max*44))+'px"></i><span>'+esc(dow(x.d).slice(0,2))+'</span></div>').join("")+
     '</div></div>'+(S.db?"":'<p class="warnnote">Pomodoros can\'t be saved in this view, so they\'ll reset on reload.</p>')+'</section>';
+}
+/* hourglass: amber sand drains during focus; for the break it flips over and turns green */
+function hourglass(k,brk,run,flip){
+  return '<svg class="hg'+(brk?' brk':'')+(flip?' flip':'')+'" width="40" height="54" viewBox="0 0 34 46" aria-hidden="true"><defs><clipPath id="hgTc"><path d="M8.6 5h16.8c0 10-7.6 13-8.4 18-.8-5-8.4-8-8.4-18z"/></clipPath><clipPath id="hgBc"><path d="M8.6 41h16.8c0-10-7.6-13-8.4-18-.8 5-8.4 8-8.4 18z"/></clipPath></defs>'+
+    '<path class="gl" d="M8 4c0 12 8 14 8 19 0 5-8 7-8 19h18c0-12-8-14-8-19 0-5 8-7 8-19z"/>'+
+    '<rect class="sd" id="hgT" clip-path="url(#hgTc)" x="0" y="'+(5+18*k).toFixed(2)+'" width="34" height="'+(18*(1-k)).toFixed(2)+'"/>'+
+    '<rect class="sd" id="hgB" clip-path="url(#hgBc)" x="0" y="'+(41-18*k).toFixed(2)+'" width="34" height="'+(18*k).toFixed(2)+'"/>'+
+    (run?'<line class="hgs" x1="17" y1="23" x2="17" y2="41"/>':'')+
+    '<path class="cap" d="M5 3h24M5 43h24"/></svg>';
 }
 function rowHTML(o){
   const T=S.timer,on=T&&T.phase==="focus"&&T.taskId===o.focusId;
