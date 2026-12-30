@@ -182,3 +182,16 @@ h1{font-size:clamp(38px,6.4vw,66px);letter-spacing:-.035em}
 .foot a{color:var(--ink2)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.demo-page.hop,.loop-page.hop{animation:none}.confetti{display:none}}
+/* download */
+.btn-lg{min-height:56px;padding:0 30px;font-size:18px}
+.dl{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.dl[hidden]{display:none}
+.dl-note{color:var(--ink2);font-size:15px}
+.platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:32px}
+.plat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.plat h3{margin:0;font-size:19px}
+.plat-sub{margin:4px 0 0;color:var(--ink3);font-size:14px}
+.steps.steps-sm{display:flex;flex-direction:column;gap:10px;margin:14px 0 10px}
+.steps.steps-sm li{background:none;border:0;border-radius:0;padding:0 0 0 40px}
+.steps.steps-sm li::before{left:0;top:0;width:26px;height:26px;font-size:13px}
+.steps.steps-sm span{color:var(--ink)}

@@ -2,16 +2,17 @@
 
 A free, private home screen for your day. Your Notion tasks and calendar in one calm place, laid out the way you want, with a little companion who notices when you get things done.
 
-- **Free and private.** No account, no tracking, no server holding your data. Everything is stored in your browser.
+- **Free and private.** No account needed, no cookies, no ads. Without an account, everything is stored on your device.
+- **Optional account.** Sign in with an email code or Google (no password) to keep a safe copy and sync between your computer and phone.
 - **Bring what you use.** Notion (beta), calendar files and links, and Obsidian (optional), each as a small plug-in.
 - **Make it yours.** Reorder, rename or hide any tile. Add your own counters and habits. Pick an accent colour, light or dark.
 - **Page.** A pixel companion who changes colour and outfit with your day and cheers when you finish things. Hide it any time.
-- **Works offline.** Install it like an app on desktop and phone.
+- **Installs in one click.** Download it to Windows, Mac, iPhone or Android straight from the browser. It works offline.
 - **No build step.** Plain HTML, CSS and JavaScript. Open it, read it, change it.
 
 ## How to use Daybook
 
-You do not need to install anything or create an account.
+You do not need to create an account. You can try it in the browser first, then install it.
 
 **1. Open it.** Go to <https://iszlam93.github.io/Daybook/> and choose **Open Daybook**. It opens with a sample day so you can look around. Tick a task and watch Page.
 
@@ -29,15 +30,17 @@ You do not need to install anything or create an account.
 
 **5. Make it yours.** On Home choose **Customize Home** to reorder, rename or hide tiles and add your own counters. In **Settings** you can add habits, switch on Job search or Learning, and pick an accent colour, light or dark, and Page's behaviour.
 
-**6. Install it like an app.** On a computer, use the install icon in the address bar of Chrome or Edge. On an iPhone, tap Share, then Add to Home Screen. It then opens in its own window and works offline.
+**6. Download it to your computer.** Choose **Download for PC** on the website or in Settings. Chrome and Edge install it in one click; on an iPhone, tap Share, then Add to Home Screen. It then opens in its own window, with its own icon, and works offline.
 
-**7. Back up your data.** Your data lives in this browser only. In **Settings, Your data** choose **Export backup** now and then. You can import it on another device.
+**7. Keep your data safe.** Without an account, your data lives in this browser only. Create a free account in **Settings, Account** to keep a copy and sync it to your other devices, or choose **Export backup** in **Settings, Your data** now and then.
 
 If you would rather run it on your own computer, see [Run it locally](#run-it-locally).
 
 ## How people get it
 
-The code lives on GitHub, but you do not need GitHub to use Daybook. Once the site is published (see below), people open a link, try the sample day, and install it from the browser. There is nothing to download and no command to run.
+The code lives on GitHub, but you do not need GitHub to use Daybook. Once the site is published (see below), people open a link, try the sample day, and install it from the browser. There is no installer file and no command to run.
+
+Accounts, sync and visitor counts are optional and need a free Supabase project and Cloudflare Web Analytics. See [docs/ACCOUNTS.md](docs/ACCOUNTS.md).
 
 | Address | What it is |
 |---|---|

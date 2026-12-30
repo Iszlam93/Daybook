@@ -32,6 +32,7 @@
     this.data = {};
     this._t = null;
     this.onError = null;
+    this.onWrite = null; // (col, id, "set" | "delete" | "all"): tells the optional account what changed
     try { this.data = JSON.parse(localStorage.getItem(this.key) || "{}") || {}; } catch (_) { this.data = {}; }
   }
 
@@ -65,6 +66,10 @@
     }, 50);
   };
 
+  LocalDB.prototype._wrote = function (col, id, kind) {
+    if (this.onWrite) { try { this.onWrite(col, id, kind); } catch (_) {} }
+  };
+
   LocalDB.prototype._changed = function (col) {
     var self = this;
     this._persist();
@@ -83,17 +88,20 @@
       },
       set: function (v) {
         (db.data[col] = db.data[col] || {})[id] = JSON.parse(JSON.stringify(v));
+        db._wrote(col, id, "set");
         db._changed(col);
         return Promise.resolve();
       },
       update: function (v) {
         var m = (db.data[col] = db.data[col] || {});
         m[id] = Object.assign({}, m[id] || {}, JSON.parse(JSON.stringify(v)));
+        db._wrote(col, id, "set");
         db._changed(col);
         return Promise.resolve();
       },
       delete: function () {
         if (db.data[col]) delete db.data[col][id];
+        db._wrote(col, id, "delete");
         db._changed(col);
         return Promise.resolve();
       }
@@ -106,6 +114,7 @@
     var old = Object.keys(this.data);
     this.data = o.data;
     localStorage.setItem(this.key, JSON.stringify(this.data));
+    this._wrote("", "", "all");
     var self = this;
     old.concat(Object.keys(this.data)).filter(function (c, i, a) { return a.indexOf(c) === i; })
       .forEach(function (c) { self._changed(c); });
@@ -115,6 +124,7 @@
     var cols = Object.keys(this.data);
     this.data = {};
     localStorage.setItem(this.key, "{}");
+    this._wrote("", "", "all");
     var self = this;
     cols.forEach(function (c) { self._changed(c); });
   };
