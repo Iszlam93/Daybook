@@ -79,6 +79,7 @@ h2{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink2)}
 .hg.flip{animation:hgflip .8s cubic-bezier(.3,1.35,.5,1)}
 @keyframes hgflip{from{transform:rotate(-180deg)}to{transform:none}}
 .focus.brk .clock.run,.focus.brk .flabel{color:var(--ok)}
+.trow.brk .bigno{color:var(--ok)}
 @media (prefers-reduced-motion:reduce){.hg .hgs,.hg.flip{animation:none}.hg .sd{transition:none}}
 .fbot{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .fcount{flex:1;min-width:170px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink2)}
